@@ -1,4 +1,4 @@
-package uz.pdp.sqb_test;
+package uz.sqb.sqb_test;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
