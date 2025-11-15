@@ -1,0 +1,7 @@
+CREATE TABLE IF NOT EXISTS auth_user (
+    id BIGSERIAL PRIMARY KEY,
+    phone_number VARCHAR(20) NOT NULL UNIQUE,
+    wallet_number VARCHAR(20) NOT NULL UNIQUE,
+    full_name VARCHAR(255) NOT NULL,
+    balance BIGINT NOT NULL DEFAULT 0
+);

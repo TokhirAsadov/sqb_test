@@ -1,0 +1,1 @@
+CREATE INDEX IF NOT EXISTS idx_auth_user_phone_number ON auth_user (phone_number);

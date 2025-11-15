@@ -1,0 +1,7 @@
+databaseChangeLog:
+  - includeAll:
+      path: db/changelog/create
+  - includeAll:
+      path: db/changelog/index
+  - includeAll:
+      path: db/changelog/insert
