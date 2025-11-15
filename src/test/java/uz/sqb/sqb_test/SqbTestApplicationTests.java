@@ -1,4 +1,4 @@
-package uz.pdp.sqb_test;
+package uz.sqb.sqb_test;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;

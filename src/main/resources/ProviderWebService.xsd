@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- edited with XMLSpy v2011 rel. 2 (http://www.altova.com) by Sasha (QS) -->
+<xs:schema xmlns:tns="http://uws.provider.com/" xmlns:xs="http://www.w3.org/2001/XMLSchema" targetNamespace="http://uws.provider.com/" version="1.0" elementFormDefault="qualified">
+	<xs:element name="CancelTransactionRequest" type="tns:CancelTransactionRequest"/>
+	<xs:element name="CancelTransactionResponse" type="tns:CancelTransactionResponse"/>
+	<xs:element name="CheckTransactionRequest" type="tns:CheckTransactionRequest"/>
+	<xs:element name="CheckTransactionResponse" type="tns:CheckTransactionResponse"/>
+	<xs:element name="GetInformationRequest" type="tns:GetInformationRequest"/>
+	<xs:element name="GetInformationResponse" type="tns:GetInformationResponse"/>
+	<xs:element name="GetStatementRequest" type="tns:GetStatementRequest"/>
+	<xs:element name="GetStatementResponse" type="tns:GetStatementResponse"/>
+	<xs:element name="PerformTransactionRequest" type="tns:PerformTransactionRequest"/>
+	<xs:element name="PerformTransactionResponse" type="tns:PerformTransactionResponse"/>
+    <xs:element name="ChangePasswordRequest" type="tns:ChangePasswordRequest"/>
+	<xs:element name="ChangePasswordResponse" type="tns:ChangePasswordResponse"/>
+	<xs:complexType name="GenericRequest">
+		<xs:sequence>
+			<xs:element name="password" type="xs:string"/>
+			<xs:element name="username" type="xs:string"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="GenericResponse">
+		<xs:sequence>
+			<xs:element name="errorMsg" type="xs:string"/>
+			<xs:element name="status" type="xs:int"/>
+			<xs:element name="timeStamp" type="xs:dateTime"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="GenericParam">
+		<xs:sequence>
+			<xs:element name="paramKey" type="xs:string"/>
+			<xs:element name="paramValue" type="xs:string"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="CancelTransactionRequest">
+		<xs:complexContent>
+			<xs:extension base="tns:GenericRequest">
+				<xs:sequence>
+					<xs:element name="serviceId" type="xs:long"/>
+					<xs:element name="transactionId" type="xs:long"/>
+                    <xs:element name="transactionTime" type="xs:dateTime"/>
+                    <xs:element name="parameters" type="tns:GenericParam" nillable="true" minOccurs="0" maxOccurs="unbounded"/>
+				</xs:sequence>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="CancelTransactionResponse">
+		<xs:complexContent>
+			<xs:extension base="tns:GenericResponse">
+				<xs:sequence>
+					<xs:element name="transactionState" type="xs:int"/>
+				</xs:sequence>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="CheckTransactionRequest">
+		<xs:complexContent>
+			<xs:extension base="tns:GenericRequest">
+				<xs:sequence>
+					<xs:element name="serviceId" type="xs:long"/>
+					<xs:element name="transactionId" type="xs:long"/>
+					<xs:element name="transactionTime" type="xs:dateTime"/>		
+					<xs:element name="parameters" type="tns:GenericParam" nillable="true" minOccurs="0" maxOccurs="unbounded"/>
+				</xs:sequence>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="CheckTransactionResponse">
+		<xs:complexContent>
+			<xs:extension base="tns:GenericResponse">
+				<xs:sequence>
+					<xs:element name="providerTrnId" type="xs:long"/>
+					<xs:element name="transactionState" type="xs:int"/>
+					<xs:element name="transactionStateErrorStatus" type="xs:int"/>
+					<xs:element name="transactionStateErrorMsg" type="xs:string"/>					
+				</xs:sequence>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="GetInformationRequest">
+		<xs:complexContent>
+			<xs:extension base="tns:GenericRequest">
+				<xs:sequence>
+					<xs:element name="parameters" type="tns:GenericParam" nillable="true" minOccurs="0" maxOccurs="unbounded"/>
+					<xs:element name="serviceId" type="xs:long"/>
+				</xs:sequence>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="GetInformationResponse">
+		<xs:complexContent>
+			<xs:extension base="tns:GenericResponse">
+				<xs:sequence>
+					<xs:element name="parameters" type="tns:GenericParam" nillable="true" minOccurs="0" maxOccurs="unbounded"/>
+				</xs:sequence>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="GetStatementRequest">
+		<xs:complexContent>
+			<xs:extension base="tns:GenericRequest">
+				<xs:sequence>
+					<xs:element name="dateFrom" type="xs:dateTime"/>
+					<xs:element name="dateTo" type="xs:dateTime"/>
+					<xs:element name="serviceId" type="xs:long"/>
+                    <xs:element name="onlyTransactionId" type="xs:boolean" minOccurs="0"/>
+					<xs:element name="parameters" type="tns:GenericParam" nillable="true" minOccurs="0" maxOccurs="unbounded"/>
+				</xs:sequence>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="TransactionStatement">
+		<xs:sequence>
+			<xs:element name="amount" type="xs:long" minOccurs="0"/>
+			<xs:element name="providerTrnId" type="xs:long" minOccurs="0"/>
+			<xs:element name="transactionId" type="xs:long"/>
+			<xs:element name="transactionTime" type="xs:dateTime" minOccurs="0"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="GetStatementResponse">
+		<xs:complexContent>
+			<xs:extension base="tns:GenericResponse">
+				<xs:sequence>
+					<xs:element name="statements" type="tns:TransactionStatement" nillable="true" minOccurs="0" maxOccurs="unbounded"/>
+				</xs:sequence>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="PerformTransactionRequest">
+		<xs:complexContent>
+			<xs:extension base="tns:GenericRequest">
+				<xs:sequence>
+					<xs:element name="amount" type="xs:long"/>
+					<xs:element name="parameters" type="tns:GenericParam" nillable="true" minOccurs="0" maxOccurs="unbounded"/>
+					<xs:element name="serviceId" type="xs:long"/>
+					<xs:element name="transactionId" type="xs:long"/>
+					<xs:element name="transactionTime" type="xs:dateTime"/>
+				</xs:sequence>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="PerformTransactionResponse">
+		<xs:complexContent>
+			<xs:extension base="tns:GenericResponse">
+				<xs:sequence>
+					<xs:element name="parameters" type="tns:GenericParam" nillable="true" minOccurs="0" maxOccurs="unbounded"/>
+					<xs:element name="providerTrnId" type="xs:long"/>
+				</xs:sequence>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+    <xs:complexType name="ChangePasswordResponse">
+		<xs:complexContent>
+			<xs:extension base="tns:GenericResponse"/>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="ChangePasswordRequest">
+		<xs:complexContent>
+			<xs:extension base="tns:GenericRequest">
+				<xs:sequence>
+					<xs:element name="newPassword" type="xs:string"/>
+				</xs:sequence>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+</xs:schema>
