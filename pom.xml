@@ -18,7 +18,23 @@
         <license/>
     </licenses>
     <developers>
-        <developer/>
+        <developer>
+            <id>guvalak</id>
+            <name>Tokhir ASADOV</name>
+            <email>guvalakat1603@gmail.com</email>
+            <url>https://sqb.uz</url>
+            <organization>SQB</organization>
+            <organizationUrl>https://sqb.uz</organizationUrl>
+            <roles>
+                <role>JAVA SOFTWARE ENGINEER</role>
+                <role>DEVELOPER</role>
+                <role>MENTOR</role>
+            </roles>
+            <timezone>+5</timezone> <!-- GMT nisbatan vaqt zonasi -->
+            <properties>
+                <github>https://github.com/TokhirAsadov</github>
+            </properties>
+        </developer>
     </developers>
     <scm>
         <connection/>
